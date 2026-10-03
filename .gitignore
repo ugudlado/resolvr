@@ -51,3 +51,5 @@ specs-completed/
 .verify-screenshots/
 .tmp
 *.tgz
+.agents/skills/
+.claude/skills/find-skills
