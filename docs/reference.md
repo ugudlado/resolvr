@@ -68,3 +68,4 @@ No environment variables required. The extension reads from VS Code settings:
 - **Activation**: Extension activates on `workspaceContains:.review/` or `onStartupFinished` — effectively always-on once installed
 - **Default-branch behavior**: on `main`/`master` there's no diff-based review (working-tree diffs only), but an existing session file (e.g. from browser captures) **does** hydrate — threads written on the default branch stay visible. Full review flow still needs a feature branch.
 - **Capture endpoint security**: localhost-bound, Origin-checked CORS, and an unconditional localhost `Host` check (DNS-rebinding defense) on every route — don't loosen any of the three.
+- **Runtime logs**: the extension writes them to the Output panel's "Resolvr" channel (`src/extension.ts:25`).

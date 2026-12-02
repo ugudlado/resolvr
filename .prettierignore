@@ -2,3 +2,6 @@ node_modules
 dist
 pnpm-lock.yaml
 .review
+
+# Synced shared rules (pnpm agent-files); a reformat changes their hash
+AGENTS.md
