@@ -181,3 +181,22 @@ These are alternatives we explicitly **don't** use, and why:
 - **Tests:** `make test` — 18 vitest cases pinning the pure layer (`diffParser`, `gitDiff` helpers)
 - **Dead-code:** `make knip` (clean)
 - **Runtime:** smoke-test via **F5** — create a comment, switch branches, open the diff panel. Type-check and unit tests do not cover wiring regressions.
+
+## Data
+
+No database. A review is a JSON session file per branch in `.review/sessions/` (gitignored), written atomically (temp file + rename) by every writer and reloaded by `sessionWatcher`. `skillGenerator` also writes `.review/AGENTS.md` and `diff-structure.json` at runtime so a spawned agent can read the threads. Source map: [reference.md](reference.md).
+
+## Integrations
+
+- VS Code APIs: CommentController, TreeDataProviders, FileSystemWatcher, content providers.
+- Git, through a subprocess (`gitDiff`) and `.git/HEAD` watching (`branchDetector`).
+- Coding agents (`claude`, `codex`, `gemini`), spawned in a terminal by "Resolve with AI" (`resolvr.codingAgent`).
+- Browsers, over a localhost HTTP capture endpoint (`captureServer`, port `resolvr.capturePort`, default 43117) or the Vite plugin on the dev server's own origin. See [browser-annotations.md](browser-annotations.md).
+- Distribution: the VS Code Marketplace (`.vsix`) and npm (`@ugudlado1/resolvr`), published by `.github/workflows/release.yml` on a version tag.
+
+## Decisions
+
+- Serverless: files are the integration surface; HTTP exists only because a browser can't touch the filesystem.
+- One esbuild bundle per host (extension, CLI, Vite plugin) with a vscode-free shared core, so a leaked `vscode` import fails the build.
+- Plain constructors and a `deps` object instead of a DI container. More under "Conscious non-choices" above.
+
